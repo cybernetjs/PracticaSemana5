@@ -1,0 +1,123 @@
+/* ===== MetricCard.module.css ===== */
+/* CSS Modules: los nombres de clase serán hasheados → sin colisiones globales */
+/* Prohibido usar <style> global en componentes → se usa *.module.css explícito */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeInUp 0.5s ease both;
+  cursor: default;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-color, var(--color-accent)), transparent);
+  opacity: 0.7;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(0, 212, 255, 0.04), transparent 60%);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color, var(--color-accent));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+.card.danger {
+  --accent-color: var(--color-accent-2);
+}
+
+.card.danger::after {
+  background: radial-gradient(ellipse at top left, rgba(255, 68, 68, 0.05), transparent 60%);
+}
+
+.card.danger:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), var(--glow-danger);
+}
+
+.card.success {
+  --accent-color: var(--color-accent-3);
+}
+
+.card.success::after {
+  background: radial-gradient(ellipse at top left, rgba(0, 255, 157, 0.05), transparent 60%);
+}
+
+.card.success:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), var(--glow-success);
+}
+
+.card.warning {
+  --accent-color: var(--color-warning);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px var(--accent-color, var(--color-accent)));
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--accent-color, var(--color-accent));
+  border: 1px solid var(--accent-color, var(--color-accent));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-bright);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.children {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
